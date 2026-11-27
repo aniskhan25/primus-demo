@@ -1,0 +1,33 @@
+work_group: lumi
+user_name: ${USER:unknown}
+exp_name: primus-laif-demo
+workspace: ${PRIMUS_WORKSPACE:./output}
+modules:
+  pre_trainer:
+    framework: megatron
+    config: pre_trainer.yaml
+    model: llama3.1_8B.yaml
+    overrides:
+      train_iters: 10
+      micro_batch_size: 1
+      global_batch_size: 4
+      tensor_model_parallel_size: 4
+      pipeline_model_parallel_size: 1
+      seq_length: 512
+      max_position_embeddings: 512
+      lr_warmup_iters: 2
+      mock_data: true
+      tokenizer_type: NullTokenizer
+      tokenizer_model: null
+      transformer_impl: transformer_engine
+      apply_rope_fusion: true
+      no_persist_layer_norm: false
+      sequence_parallel: true
+      finetune: false
+      auto_continue_train: false
+      load: null
+      save: null
+      disable_last_saving: true
+      disable_wandb: true
+      disable_tensorboard: true
+      distributed_timeout_minutes: 5
